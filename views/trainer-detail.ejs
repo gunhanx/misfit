@@ -1,0 +1,45 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row"><div class="col-md-12"><div class="title"><h2><%= trainer.name %></h2></div></div></div>
+         </div>
+      </div>
+      <div class="trainers">
+         <div class="container">
+            <div class="row d_flex mb-5">
+               <div class="col-md-5">
+                  <div class="trainer_img"><figure><img src="<%= trainer.image %>" alt="<%= trainer.name %>"></figure></div>
+               </div>
+               <div class="col-md-7">
+                  <div class="titlepage">
+                     <h2><%= trainer.name %></h2>
+                     <p><strong>Total workouts:</strong> <%= workouts.length %></p>
+                     <a class="read_more" href="/trainers">Back to Trainers</a>
+                  </div>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-md-12"><div class="titlepage"><h2>Trainer Workouts</h2></div></div>
+            </div>
+            <% if (workouts.length === 0) { %>
+               <div class="alert alert-info" role="alert">This trainer has not published any workouts yet.</div>
+            <% } else { %>
+               <div class="row">
+                  <% workouts.forEach((workout) => { %>
+                     <div class="col-lg-6 mb-4">
+                        <div class="auth-card h-100">
+                           <h3><%= workout.title %></h3>
+                           <p><%= workout.description %></p>
+                           <p><strong>Category:</strong> <%= workout.category %></p>
+                           <p><strong>Duration:</strong> <%= workout.duration %> minutes</p>
+                           <p><strong>Level:</strong> <%= workout.level %></p>
+                        </div>
+                     </div>
+                  <% }); %>
+               </div>
+            <% } %>
+         </div>
+      </div>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

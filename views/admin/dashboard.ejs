@@ -1,0 +1,36 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Admin Dashboard</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row mb-4">
+               <div class="col-md-12">
+                  <h2>Application Overview</h2>
+                  <p>Review users, workouts, and contact messages.</p>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-md-4 mb-4"><div class="auth-card h-100"><h3>Total Users</h3><p class="display-4"><%= stats.totalUsers %></p></div></div>
+               <div class="col-md-4 mb-4"><div class="auth-card h-100"><h3>Members</h3><p class="display-4"><%= stats.totalMembers %></p></div></div>
+               <div class="col-md-4 mb-4"><div class="auth-card h-100"><h3>Trainers</h3><p class="display-4"><%= stats.totalTrainers %></p></div></div>
+               <div class="col-md-4 mb-4"><div class="auth-card h-100"><h3>Admins</h3><p class="display-4"><%= stats.totalAdmins %></p></div></div>
+               <div class="col-md-4 mb-4"><div class="auth-card h-100"><h3>Workouts</h3><p class="display-4"><%= stats.totalWorkouts %></p></div></div>
+               <div class="col-md-4 mb-4"><div class="auth-card h-100"><h3>Contact Messages</h3><p class="display-4"><%= stats.totalMessages %></p></div></div>
+            </div>
+            <div class="row mt-2">
+               <div class="col-md-12">
+                  <a class="read_more mr-2 mb-2" href="/admin/users">Users</a>
+                  <a class="read_more mr-2 mb-2" href="/admin/workouts">Workouts</a>
+                  <a class="read_more mb-2" href="/admin/messages">Messages</a>
+               </div>
+            </div>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

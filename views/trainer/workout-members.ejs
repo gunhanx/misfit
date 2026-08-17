@@ -1,0 +1,83 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Manage Members</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-lg-9">
+                  <div class="auth-card">
+                     <h2><%= workout.title %></h2>
+                     <p>Assign members to this workout or remove an existing assignment.</p>
+
+                     <% if (errors.length > 0) { %>
+                        <div class="alert alert-danger" role="alert">
+                           <ul class="mb-0">
+                              <% errors.forEach((error) => { %>
+                                 <li><%= error %></li>
+                              <% }); %>
+                           </ul>
+                        </div>
+                     <% } %>
+
+                     <h3 class="mt-4">Assigned Members (<%= workout.members.length %>)</h3>
+                     <% if (workout.members.length === 0) { %>
+                        <div class="alert alert-info" role="alert">No members are assigned to this workout yet.</div>
+                     <% } else { %>
+                        <div class="table-responsive">
+                           <table class="table">
+                              <thead>
+                                 <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <% workout.members.forEach((member) => { %>
+                                    <tr>
+                                       <td><%= member.name %></td>
+                                       <td><%= member.email %></td>
+                                       <td>
+                                          <form action="/trainer/workouts/<%= workout._id %>/members/<%= member._id %>?_method=DELETE" method="POST" class="mb-0">
+                                             <button class="btn btn-danger btn-sm" type="submit">Remove</button>
+                                          </form>
+                                       </td>
+                                    </tr>
+                                 <% }); %>
+                              </tbody>
+                           </table>
+                        </div>
+                     <% } %>
+
+                     <h3 class="mt-4">Assign a Member</h3>
+                     <% if (availableMembers.length === 0) { %>
+                        <div class="alert alert-info" role="alert">There are no unassigned member accounts available.</div>
+                     <% } else { %>
+                        <form action="/trainer/workouts/<%= workout._id %>/members" method="POST">
+                           <div class="form-group">
+                              <label for="memberId">Member</label>
+                              <select class="form-control" id="memberId" name="memberId" required>
+                                 <option value="">Select a member</option>
+                                 <% availableMembers.forEach((member) => { %>
+                                    <option value="<%= member._id %>"><%= member.name %> — <%= member.email %></option>
+                                 <% }); %>
+                              </select>
+                           </div>
+                           <button class="btn btn-primary" type="submit">Assign Member</button>
+                        </form>
+                     <% } %>
+
+                     <a class="btn btn-link mt-3" href="/trainer/dashboard">Back to Trainer Dashboard</a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

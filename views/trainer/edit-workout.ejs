@@ -1,0 +1,55 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Edit Workout</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row">
+               <div class="col-lg-8 offset-lg-2 col-md-10 offset-md-1">
+                  <div class="auth-card">
+                     <% if (errors.length > 0) { %>
+                        <div class="alert alert-danger" role="alert">
+                           <ul class="mb-0">
+                              <% errors.forEach((error) => { %><li><%= error %></li><% }); %>
+                           </ul>
+                        </div>
+                     <% } %>
+                     <form action="/trainer/workouts/<%= workout._id %>?_method=PUT" method="POST" class="main_form">
+                        <div class="row">
+                           <div class="col-md-12">
+                              <input class="contactus" type="text" name="title" placeholder="Workout Title" value="<%= formData.title %>" required>
+                           </div>
+                           <div class="col-md-12">
+                              <textarea class="textarea" name="description" placeholder="Description" required><%= formData.description %></textarea>
+                           </div>
+                           <div class="col-md-12">
+                              <input class="contactus" type="text" name="category" placeholder="Category" value="<%= formData.category %>" required>
+                           </div>
+                           <div class="col-md-12">
+                              <input class="contactus" type="number" name="duration" placeholder="Duration in minutes" value="<%= formData.duration %>" min="1" step="1" required>
+                           </div>
+                           <div class="col-md-12 mb-4">
+                              <select class="form-control" name="level" required>
+                                 <option value="beginner" <%= formData.level === 'beginner' ? 'selected' : '' %>>Beginner</option>
+                                 <option value="intermediate" <%= formData.level === 'intermediate' ? 'selected' : '' %>>Intermediate</option>
+                                 <option value="advanced" <%= formData.level === 'advanced' ? 'selected' : '' %>>Advanced</option>
+                              </select>
+                           </div>
+                           <div class="col-md-12">
+                              <button class="send_btn" type="submit">Update</button>
+                              <a class="btn btn-link" href="/trainer/dashboard">Cancel</a>
+                           </div>
+                        </div>
+                     </form>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

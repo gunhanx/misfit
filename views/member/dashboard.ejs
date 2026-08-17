@@ -1,0 +1,41 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Member Dashboard</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row mb-4">
+               <div class="col-md-12">
+                  <h2>Welcome, <%= currentUser.name %></h2>
+                  <p class="mb-0">Your assigned workouts appear below.</p>
+               </div>
+            </div>
+            <% if (workouts.length === 0) { %>
+               <div class="alert alert-info" role="alert">
+                  You do not have any assigned workouts yet.
+               </div>
+            <% } else { %>
+               <div class="row">
+                  <% workouts.forEach((workout) => { %>
+                     <div class="col-lg-6 mb-4">
+                        <div class="auth-card h-100">
+                           <h3><%= workout.title %></h3>
+                           <p><strong>Description:</strong> <%= workout.description %></p>
+                           <p><strong>Category:</strong> <%= workout.category %></p>
+                           <p><strong>Duration:</strong> <%= workout.duration %> minutes</p>
+                           <p><strong>Level:</strong> <%= workout.level %></p>
+                           <p><strong>Trainer:</strong> <%= workout.trainer ? workout.trainer.name : 'Trainer unavailable' %></p>
+                        </div>
+                     </div>
+                  <% }); %>
+               </div>
+            <% } %>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

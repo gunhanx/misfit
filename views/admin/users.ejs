@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Users</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row mb-4 align-items-center">
+               <div class="col-md-8"><h2>User Management</h2></div>
+               <div class="col-md-4 text-md-right"><a class="read_more" href="/admin/users/new">Create User</a></div>
+            </div>
+            <div class="table-responsive auth-card">
+               <table class="table">
+                  <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr></thead>
+                  <tbody>
+                     <% users.forEach((user) => { %>
+                        <tr>
+                           <td><%= user.name %></td>
+                           <td><%= user.email %></td>
+                           <td><span class="badge badge-secondary"><%= user.role %></span></td>
+                           <td><%= user.createdAt.toLocaleDateString() %></td>
+                        </tr>
+                     <% }); %>
+                  </tbody>
+               </table>
+            </div>
+            <a class="btn btn-link mt-3" href="/admin/dashboard">Back to Admin Dashboard</a>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

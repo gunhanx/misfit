@@ -1,0 +1,51 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Trainer Dashboard</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row mb-4 align-items-center">
+               <div class="col-md-8">
+                  <h2><%= currentUser.name %></h2>
+                  <p class="mb-0">Role: <strong><%= currentUser.role %></strong></p>
+               </div>
+               <div class="col-md-4 text-md-right mt-3 mt-md-0">
+                  <a class="read_more" href="/trainer/workouts/new">Create New Workout</a>
+               </div>
+            </div>
+            <% if (workouts.length === 0) { %>
+               <div class="alert alert-info" role="alert">
+                  You have not created any workouts yet. Create your first workout to get started.
+               </div>
+            <% } else { %>
+               <div class="row">
+                  <% workouts.forEach((workout) => { %>
+                     <div class="col-lg-6 mb-4">
+                        <div class="auth-card h-100">
+                           <h3><%= workout.title %></h3>
+                           <p><strong>Category:</strong> <%= workout.category %></p>
+                           <p><strong>Duration:</strong> <%= workout.duration %> minutes</p>
+                           <p><strong>Level:</strong> <%= workout.level %></p>
+                           <p><strong>Assigned members:</strong> <%= workout.members.length %></p>
+                           <p><%= workout.description %></p>
+                           <div class="d-flex align-items-center">
+                              <a class="btn btn-secondary mr-2" href="/trainer/workouts/<%= workout._id %>/members">Manage Members</a>
+                              <a class="btn btn-primary mr-2" href="/trainer/workouts/<%= workout._id %>/edit">Edit</a>
+                              <form action="/trainer/workouts/<%= workout._id %>?_method=DELETE" method="POST" class="mb-0">
+                                 <button class="btn btn-danger" type="submit">Delete</button>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                  <% }); %>
+               </div>
+            <% } %>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

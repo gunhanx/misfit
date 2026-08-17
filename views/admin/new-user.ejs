@@ -1,0 +1,45 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Create User</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <div class="row justify-content-center">
+               <div class="col-lg-8">
+                  <div class="auth-card">
+                     <% if (errors.length > 0) { %>
+                        <div class="alert alert-danger" role="alert">
+                           <ul class="mb-0">
+                              <% errors.forEach((error) => { %><li><%= error %></li><% }); %>
+                           </ul>
+                        </div>
+                     <% } %>
+                     <form action="/admin/users" method="POST" class="main_form">
+                        <div class="row">
+                           <div class="col-md-12"><input class="contactus" type="text" name="name" placeholder="Name" value="<%= formData.name %>" autocomplete="name" required></div>
+                           <div class="col-md-12"><input class="contactus" type="email" name="email" placeholder="Email" value="<%= formData.email %>" autocomplete="email" required></div>
+                           <div class="col-md-12"><input class="contactus" type="password" name="password" placeholder="Password" autocomplete="new-password" minlength="6" required></div>
+                           <div class="col-md-12"><input class="contactus" type="password" name="passwordConfirm" placeholder="Confirm Password" autocomplete="new-password" minlength="6" required></div>
+                           <div class="col-md-12">
+                              <select class="contactus" name="role" required>
+                                 <option value="member" <%= formData.role === 'member' ? 'selected' : '' %>>Member</option>
+                                 <option value="trainer" <%= formData.role === 'trainer' ? 'selected' : '' %>>Trainer</option>
+                                 <option value="admin" <%= formData.role === 'admin' ? 'selected' : '' %>>Admin</option>
+                              </select>
+                           </div>
+                           <div class="col-md-12"><button class="send_btn" type="submit">Create User</button></div>
+                        </div>
+                     </form>
+                     <a class="btn btn-link" href="/admin/users">Back to Users</a>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>

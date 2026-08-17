@@ -1,0 +1,36 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+      <div class="back_re">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="title"><h2>Our Trainers</h2></div></div>
+            </div>
+         </div>
+      </div>
+      <div class="trainers">
+         <div class="container">
+            <div class="row">
+               <div class="col-md-12"><div class="titlepage"><p>Meet our trainers and explore their workouts.</p></div></div>
+            </div>
+            <% if (trainers.length === 0) { %>
+               <div class="alert alert-info" role="alert">No trainers are available yet.</div>
+            <% } else { %>
+               <div class="row">
+                  <% trainers.forEach((trainer) => { %>
+                     <div class="col-md-4 mb-4">
+                        <div class="trainer_box h-100">
+                           <div class="trainer_img"><figure><img src="<%= trainer.image %>" alt="<%= trainer.name %>"></figure></div>
+                           <div class="trainer">
+                              <h3><%= trainer.name %></h3>
+                              <p><%= trainer.workoutCount %> workout<%= trainer.workoutCount === 1 ? '' : 's' %></p>
+                              <a class="read_more" href="/trainers/<%= trainer._id %>">View Profile</a>
+                           </div>
+                        </div>
+                     </div>
+                  <% }); %>
+               </div>
+            <% } %>
+         </div>
+      </div>
+<%- include('partials/footer') %>
+<%- include('partials/scripts') %>

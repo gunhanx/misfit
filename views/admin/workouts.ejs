@@ -1,0 +1,35 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+      <div class="back_re">
+         <div class="container"><div class="row"><div class="col-md-12"><div class="title"><h2>Workouts</h2></div></div></div></div>
+      </div>
+      <div class="contact">
+         <div class="container">
+            <h2 class="mb-4">All Workouts</h2>
+            <% if (workouts.length === 0) { %>
+               <div class="alert alert-info">No workouts are available.</div>
+            <% } else { %>
+               <div class="table-responsive auth-card">
+                  <table class="table">
+                     <thead><tr><th>Title</th><th>Category</th><th>Duration</th><th>Level</th><th>Trainer</th><th>Members</th><th>Created</th></tr></thead>
+                     <tbody>
+                        <% workouts.forEach((workout) => { %>
+                           <tr>
+                              <td><%= workout.title %></td>
+                              <td><%= workout.category %></td>
+                              <td><%= workout.duration %> minutes</td>
+                              <td><%= workout.level %></td>
+                              <td><%= workout.trainer ? workout.trainer.name : 'Trainer unavailable' %></td>
+                              <td><%= workout.members.length %></td>
+                              <td><%= workout.createdAt.toLocaleDateString() %></td>
+                           </tr>
+                        <% }); %>
+                     </tbody>
+                  </table>
+               </div>
+            <% } %>
+            <a class="btn btn-link mt-3" href="/admin/dashboard">Back to Admin Dashboard</a>
+         </div>
+      </div>
+<%- include('../partials/footer') %>
+<%- include('../partials/scripts') %>
